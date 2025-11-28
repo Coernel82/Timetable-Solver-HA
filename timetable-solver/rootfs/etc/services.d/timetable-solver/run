@@ -10,28 +10,28 @@ set -e
 bashio::log.info "Timetable Solver starting..."
 
 # Read configuration from Home Assistant options
-API_BASE_URL=$(bashio::config 'api.base_url')
-API_USE_HTTPS=$(bashio::config 'api.use_https')
-API_USERNAME=$(bashio::config 'api.username')
-API_PASSWORD=$(bashio::config 'api.password')
+API_BASE_URL=$(bashio::config 'api_base_url')
+API_USE_HTTPS=$(bashio::config 'api_use_https')
+API_USERNAME=$(bashio::config 'api_username')
+API_PASSWORD=$(bashio::config 'api_password')
 
-REWARDS_PREFERRED_SLOT=$(bashio::config 'rewards.preferred_slot')
-REWARDS_COMPACTNESS=$(bashio::config 'rewards.compactness')
-REWARDS_EARLY_START=$(bashio::config 'rewards.early_start')
-REWARDS_AVAILABILITY_MATCH=$(bashio::config 'rewards.availability_match')
-REWARDS_WEEKLY_CONSISTENCY=$(bashio::config 'rewards.weekly_consistency')
+REWARDS_PREFERRED_SLOT=$(bashio::config 'rewards_preferred_slot')
+REWARDS_COMPACTNESS=$(bashio::config 'rewards_compactness')
+REWARDS_EARLY_START=$(bashio::config 'rewards_early_start')
+REWARDS_AVAILABILITY_MATCH=$(bashio::config 'rewards_availability_match')
+REWARDS_WEEKLY_CONSISTENCY=$(bashio::config 'rewards_weekly_consistency')
 
-SOLVER_MIN_TIME=$(bashio::config 'solver.min_time_seconds')
-SOLVER_MAX_TIME=$(bashio::config 'solver.max_time_seconds')
-SOLVER_TARGET_SCORE=$(bashio::config 'solver.target_score')
-SOLVER_NUM_SOLUTIONS=$(bashio::config 'solver.num_solutions')
-SOLVER_TIME_PER_ATTEMPT=$(bashio::config 'solver.time_per_attempt')
-SOLVER_RANDOM_SEED=$(bashio::config 'solver.random_seed')
-SOLVER_NUM_WORKERS=$(bashio::config 'solver.num_workers')
+SOLVER_MIN_TIME=$(bashio::config 'solver_min_time_seconds')
+SOLVER_MAX_TIME=$(bashio::config 'solver_max_time_seconds')
+SOLVER_TARGET_SCORE=$(bashio::config 'solver_target_score')
+SOLVER_NUM_SOLUTIONS=$(bashio::config 'solver_num_solutions')
+SOLVER_TIME_PER_ATTEMPT=$(bashio::config 'solver_time_per_attempt')
+SOLVER_RANDOM_SEED=$(bashio::config 'solver_random_seed')
+SOLVER_NUM_WORKERS=$(bashio::config 'solver_num_workers')
 
-OPT_GAP_PENALTY=$(bashio::config 'optimization.gap_penalty_multiplier')
-OPT_EARLY_START=$(bashio::config 'optimization.early_start_bonus_multiplier')
-OPT_PREFERRED_SLOT=$(bashio::config 'optimization.preferred_slot_bonus_multiplier')
+OPT_GAP_PENALTY=$(bashio::config 'optimization_gap_penalty_multiplier')
+OPT_EARLY_START=$(bashio::config 'optimization_early_start_bonus_multiplier')
+OPT_PREFERRED_SLOT=$(bashio::config 'optimization_preferred_slot_bonus_multiplier')
 
 # Generate config.yaml for the Python application
 bashio::log.info "Generating configuration..."
