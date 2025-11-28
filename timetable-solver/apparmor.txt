@@ -1,28 +1,49 @@
 #include <tunables/global>
 
-profile addon_timetable_solver flags=attach_disconnected,mediate_deleted {
+profile timetable-solver flags=(attach_disconnected,mediate_deleted) {
   #include <abstractions/base>
-  #include <abstractions/python>
-  #include <abstractions/nameservice>
 
-  # Allow network access for WordPress API calls
+  # Capabilities
+  file,
+  signal (send) set=(kill,term,int,hup,cont),
+
+  # S6-Overlay
+  /init ix,
+  /bin/** ix,
+  /usr/bin/** ix,
+  /run/{s6,s6-rc*,service}/** ix,
+  /package/** ix,
+  /command/** ix,
+  /etc/services.d/** rwix,
+  /etc/cont-init.d/** rwix,
+  /etc/cont-finish.d/** rwix,
+  /run/{,**} rwk,
+  /dev/tty rw,
+
+  # Bashio
+  /usr/lib/bashio/** ix,
+  /tmp/** rwk,
+
+  # Access to options.json and configuration
+  /data/** rw,
+
+  # Application directory
+  /app/** rwix,
+
+  # Network access for WordPress API
   network inet stream,
   network inet dgram,
   network inet6 stream,
   network inet6 dgram,
 
-  # Allow access to /app directory where the application runs
-  /app/ r,
-  /app/** rw,
-
-  # Allow access to /proc for system information
+  # Access to /proc for system information
   /proc/sys/kernel/osrelease r,
   /proc/cpuinfo r,
   /proc/meminfo r,
 
-  # Allow logging
-  /dev/stderr w,
-  /dev/stdout w,
+  # Python runtime
+  /usr/local/lib/python3.* rix,
+  /usr/lib/python3.* rix,
 
   # Deny access to sensitive areas
   deny /etc/shadow rwklx,
