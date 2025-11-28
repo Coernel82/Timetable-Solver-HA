@@ -37,8 +37,9 @@ env/
 .DS_Store
 Thumbs.db
 
-# Config (contains credentials)
-config.yaml
+# Config (contains credentials) - but config.yaml is needed for addon structure
+# config.yaml  # Commented out - addon metadata needs to be in repo
+config.temp
 
 # Test outputs
 test_solutions.json
