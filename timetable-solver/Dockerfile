@@ -8,15 +8,31 @@ RUN \
     curl -sSLf -o /usr/bin/tempio \
     "https://github.com/home-assistant/tempio/releases/download/${TEMPIO_VERSION}/tempio_${BUILD_ARCH}"
 
-# Install Python 3 and dependencies
+# Install Python 3, pip, and build dependencies for ortools compilation
 RUN \
     apk add --no-cache \
     python3 \
-    py3-pip
+    py3-pip \
+    gcc \
+    g++ \
+    make \
+    musl-dev \
+    python3-dev \
+    linux-headers
 
 # Install Python dependencies
 COPY requirements.txt /tmp/
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Remove build dependencies to reduce image size
+RUN \
+    apk del --no-cache \
+    gcc \
+    g++ \
+    make \
+    musl-dev \
+    python3-dev \
+    linux-headers
 
 # Copy root filesystem
 COPY rootfs /
