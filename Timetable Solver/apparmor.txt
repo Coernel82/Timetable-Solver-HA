@@ -1,0 +1,31 @@
+#include <tunables/global>
+
+profile addon_timetable_solver flags=attach_disconnected,mediate_deleted {
+  #include <abstractions/base>
+  #include <abstractions/python>
+  #include <abstractions/nameservice>
+
+  # Allow network access for WordPress API calls
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+
+  # Allow access to /app directory where the application runs
+  /app/ r,
+  /app/** rw,
+
+  # Allow access to /proc for system information
+  /proc/sys/kernel/osrelease r,
+  /proc/cpuinfo r,
+  /proc/meminfo r,
+
+  # Allow logging
+  /dev/stderr w,
+  /dev/stdout w,
+
+  # Deny access to sensitive areas
+  deny /etc/shadow rwklx,
+  deny /etc/passwd rwklx,
+  deny /sys/firmware rwklx,
+}

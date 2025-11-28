@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"e:\\Documents\\Github php Wordpress\\Timetable Solver HA\" /s /b)",
+      "Bash(tree:*)",
+      "Bash(dir /s /b \"e:\\Documents\\Github php Wordpress\\Timetable Solver HA\\Timetable Solver\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

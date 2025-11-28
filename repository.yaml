@@ -1,0 +1,4 @@
+# https://developers.home-assistant.io/docs/add-ons/repository#repository-configuration
+name: Timetable Solver Home Assistant Repository
+url: 'https://github.com/Coernel82/Timetable-Solver-HA'
+maintainer: Cornelius Berger <cornelius@example.com>

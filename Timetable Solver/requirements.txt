@@ -1,0 +1,6 @@
+# Google OR-Tools Timetable Solver Dependencies
+
+ortools>=9.7.0
+pyyaml>=6.0
+requests>=2.31.0
+python-dateutil>=2.8.2

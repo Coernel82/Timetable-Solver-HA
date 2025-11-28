@@ -1,0 +1,808 @@
+{
+  "settings": {
+    "start_time": "10:00",
+    "end_time": "20:00",
+    "interval_minutes": 15,
+    "n_weeks": 2,
+    "min_lesson_duration": 45,
+    "max_lesson_duration": 90,
+    "schedule_start_date": "2025-01-05"
+  },
+  "students": [
+    {
+      "user_id": 29,
+      "availability": [
+        {
+          "week_number": "2",
+          "day_of_week": "Sunday",
+          "time_slot": "19:15:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Sunday",
+          "time_slot": "19:30:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Sunday",
+          "time_slot": "19:45:00",
+          "preference_type": "preferred"
+        }
+      ],
+      "lesson_preferences": {
+        "lessons_per_n_weeks": "1",
+        "lesson_duration_minutes": "45"
+      },
+      "priority_score": 5
+    },
+    {
+      "user_id": 30,
+      "availability": [
+        {
+          "week_number": "1",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:00:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "1",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:15:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "1",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:30:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "1",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:45:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "11:30:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "11:45:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "12:00:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "12:15:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "12:30:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "12:45:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "13:00:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "13:15:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "13:30:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "14:15:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "14:30:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "14:45:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "15:00:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Friday",
+          "time_slot": "15:15:00",
+          "preference_type": "preferred"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:00:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:15:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:30:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "2",
+          "day_of_week": "Wednesday",
+          "time_slot": "14:45:00",
+          "preference_type": "available"
+        }
+      ],
+      "lesson_preferences": {
+        "lessons_per_n_weeks": "1",
+        "lesson_duration_minutes": "45"
+      },
+      "priority_score": 7
+    },
+    {
+      "user_id": 16,
+      "availability": [
+        {
+          "week_number": "1",
+          "day_of_week": "Tuesday",
+          "time_slot": "10:15:00",
+          "preference_type": "available"
+        },
+        {
+          "week_number": "1",
+          "day_of_week": "Tuesday",
+          "time_slot": "10:30:00",
+          "preference_type": "available"
+        }
+      ],
+      "lesson_preferences": {
+        "lessons_per_n_weeks": "2",
+        "lesson_duration_minutes": "45"
+      },
+      "priority_score": 7
+    }
+  ],
+  "admin_availability": [
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "10:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "10:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "10:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "10:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "11:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "11:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "11:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "11:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "12:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Monday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "12:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "18:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "18:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "16:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "16:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:15:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:00:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:30:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:45:00"
+    },
+    {
+      "week_number": "1",
+      "day_of_week": "Wednesday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "11:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "11:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "12:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "12:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "12:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "12:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "13:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "13:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "13:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "14:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "14:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "14:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "15:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "15:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "15:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Friday",
+      "time_slot": "19:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "10:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "10:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "10:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "10:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "11:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "11:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "11:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "11:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "12:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Monday",
+      "time_slot": "19:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Sunday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Sunday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Sunday",
+      "time_slot": "19:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "10:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "11:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "12:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "17:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "18:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "18:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Tuesday",
+      "time_slot": "19:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "14:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "15:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "16:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "16:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:15:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "17:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:00:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:30:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "18:45:00"
+    },
+    {
+      "week_number": "2",
+      "day_of_week": "Wednesday",
+      "time_slot": "19:00:00"
+    }
+  ],
+  "export_timestamp": "2025-11-21 21:03:14"
+}

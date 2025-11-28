@@ -1,0 +1,9 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Finish handler for Timetable Solver
+# This runs when the service exits
+# ==============================================================================
+
+bashio::log.info "Timetable Solver finished"
+
+exit 0

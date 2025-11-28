@@ -1,0 +1,35 @@
+# Example Configuration File for Google OR-Tools Timetable Solver
+# Copy this to config.yaml and update with your credentials
+
+# WordPress API Configuration
+api:
+  base_url: "student-manager.local"  # Base URL without http:// or trailing slash
+  use_https: false                    # Set to true for https://
+  username: "admin"                   # WordPress username for Basic Auth
+  password: "your_password_here"      # WordPress password for Basic Auth
+
+# Reward Weights (1-10 scale)
+# Higher values = more importance in optimization
+rewards:
+  preferred_slot: 10      # Bonus when student gets a "preferred" time slot
+  compactness: 7          # Penalty reduction for minimizing gaps in daily schedule
+  early_start: 5          # Bonus for starting the day early (first lesson of each day)
+  availability_match: 8   # Bonus for students with high availability overlap with admin
+
+# Solver Parameters
+solver:
+  max_time_seconds: 1200  # Maximum solving time (20 minutes = 1200 seconds)
+  num_solutions: 20       # Number of different solutions to generate
+  random_seed: 42         # Base random seed for reproducibility (will be varied for diversity)
+
+# Optimization Settings
+optimization:
+  # Gap penalty: quadratic (gap_count^2 * gap_duration_minutes)
+  gap_penalty_multiplier: 1.0
+  
+  # Early start: reward based on how early the first lesson starts
+  # Calculated as: (latest_possible_start - actual_start) / time_slot_minutes
+  early_start_bonus_multiplier: 1.0
+  
+  # Preferred slot bonus per time slot
+  preferred_slot_bonus_multiplier: 1.0

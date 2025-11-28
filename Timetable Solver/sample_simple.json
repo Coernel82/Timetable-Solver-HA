@@ -1,0 +1,87 @@
+{
+  "_comment": "Simple test case with 3 students - should be easily solvable",
+  
+  "settings": {
+    "start_time": "09:00",
+    "end_time": "17:00",
+    "interval_minutes": 15,
+    "n_weeks": 2,
+    "min_lesson_duration": 30,
+    "max_lesson_duration": 60,
+    "schedule_start_date": "2025-11-25"
+  },
+  
+  "students": [
+    {
+      "user_id": 101,
+      "availability": [
+        {"week_number": "1", "day_of_week": "Monday", "time_slot": "10:00:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Monday", "time_slot": "10:15:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Monday", "time_slot": "10:30:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Monday", "time_slot": "10:45:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Monday", "time_slot": "10:00:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Monday", "time_slot": "10:15:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Monday", "time_slot": "10:30:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Monday", "time_slot": "10:45:00", "preference_type": "preferred"}
+      ],
+      "lesson_preferences": {"lessons_per_n_weeks": 2, "lesson_duration_minutes": 60},
+      "priority_score": 9
+    },
+    {
+      "user_id": 102,
+      "availability": [
+        {"week_number": "1", "day_of_week": "Tuesday", "time_slot": "14:00:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Tuesday", "time_slot": "14:15:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Tuesday", "time_slot": "14:30:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Tuesday", "time_slot": "14:00:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Tuesday", "time_slot": "14:15:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Tuesday", "time_slot": "14:30:00", "preference_type": "preferred"}
+      ],
+      "lesson_preferences": {"lessons_per_n_weeks": 2, "lesson_duration_minutes": 45},
+      "priority_score": 8
+    },
+    {
+      "user_id": 103,
+      "availability": [
+        {"week_number": "1", "day_of_week": "Wednesday", "time_slot": "11:00:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Wednesday", "time_slot": "11:15:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Wednesday", "time_slot": "11:30:00", "preference_type": "preferred"},
+        {"week_number": "1", "day_of_week": "Wednesday", "time_slot": "11:45:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Wednesday", "time_slot": "11:00:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Wednesday", "time_slot": "11:15:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Wednesday", "time_slot": "11:30:00", "preference_type": "preferred"},
+        {"week_number": "2", "day_of_week": "Wednesday", "time_slot": "11:45:00", "preference_type": "preferred"}
+      ],
+      "lesson_preferences": {"lessons_per_n_weeks": 2, "lesson_duration_minutes": 60},
+      "priority_score": 7
+    }
+  ],
+  
+  "admin_availability": [
+    {"week_number": 1, "day_of_week": "Monday", "time_slot": "10:00:00"},
+    {"week_number": 1, "day_of_week": "Monday", "time_slot": "10:15:00"},
+    {"week_number": 1, "day_of_week": "Monday", "time_slot": "10:30:00"},
+    {"week_number": 1, "day_of_week": "Monday", "time_slot": "10:45:00"},
+    {"week_number": 1, "day_of_week": "Tuesday", "time_slot": "14:00:00"},
+    {"week_number": 1, "day_of_week": "Tuesday", "time_slot": "14:15:00"},
+    {"week_number": 1, "day_of_week": "Tuesday", "time_slot": "14:30:00"},
+    {"week_number": 1, "day_of_week": "Wednesday", "time_slot": "11:00:00"},
+    {"week_number": 1, "day_of_week": "Wednesday", "time_slot": "11:15:00"},
+    {"week_number": 1, "day_of_week": "Wednesday", "time_slot": "11:30:00"},
+    {"week_number": 1, "day_of_week": "Wednesday", "time_slot": "11:45:00"},
+    {"week_number": 2, "day_of_week": "Monday", "time_slot": "10:00:00"},
+    {"week_number": 2, "day_of_week": "Monday", "time_slot": "10:15:00"},
+    {"week_number": 2, "day_of_week": "Monday", "time_slot": "10:30:00"},
+    {"week_number": 2, "day_of_week": "Monday", "time_slot": "10:45:00"},
+    {"week_number": 2, "day_of_week": "Tuesday", "time_slot": "14:00:00"},
+    {"week_number": 2, "day_of_week": "Tuesday", "time_slot": "14:15:00"},
+    {"week_number": 2, "day_of_week": "Tuesday", "time_slot": "14:30:00"},
+    {"week_number": 2, "day_of_week": "Wednesday", "time_slot": "11:00:00"},
+    {"week_number": 2, "day_of_week": "Wednesday", "time_slot": "11:15:00"},
+    {"week_number": 2, "day_of_week": "Wednesday", "time_slot": "11:30:00"},
+    {"week_number": 2, "day_of_week": "Wednesday", "time_slot": "11:45:00"}
+  ],
+  
+  "days_of_week": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "export_timestamp": 1732030743785
+}

@@ -1,0 +1,78 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start the Timetable Solver
+# s6-overlay docs: https://github.com/just-containers/s6-overlay
+# ==============================================================================
+
+# Exit on any error
+set -e
+
+bashio::log.info "Timetable Solver starting..."
+
+# Read configuration from Home Assistant options
+API_BASE_URL=$(bashio::config 'api.base_url')
+API_USE_HTTPS=$(bashio::config 'api.use_https')
+API_USERNAME=$(bashio::config 'api.username')
+API_PASSWORD=$(bashio::config 'api.password')
+
+REWARDS_PREFERRED_SLOT=$(bashio::config 'rewards.preferred_slot')
+REWARDS_COMPACTNESS=$(bashio::config 'rewards.compactness')
+REWARDS_EARLY_START=$(bashio::config 'rewards.early_start')
+REWARDS_AVAILABILITY_MATCH=$(bashio::config 'rewards.availability_match')
+REWARDS_WEEKLY_CONSISTENCY=$(bashio::config 'rewards.weekly_consistency')
+
+SOLVER_MIN_TIME=$(bashio::config 'solver.min_time_seconds')
+SOLVER_MAX_TIME=$(bashio::config 'solver.max_time_seconds')
+SOLVER_TARGET_SCORE=$(bashio::config 'solver.target_score')
+SOLVER_NUM_SOLUTIONS=$(bashio::config 'solver.num_solutions')
+SOLVER_TIME_PER_ATTEMPT=$(bashio::config 'solver.time_per_attempt')
+SOLVER_RANDOM_SEED=$(bashio::config 'solver.random_seed')
+SOLVER_NUM_WORKERS=$(bashio::config 'solver.num_workers')
+
+OPT_GAP_PENALTY=$(bashio::config 'optimization.gap_penalty_multiplier')
+OPT_EARLY_START=$(bashio::config 'optimization.early_start_bonus_multiplier')
+OPT_PREFERRED_SLOT=$(bashio::config 'optimization.preferred_slot_bonus_multiplier')
+
+# Generate config.yaml for the Python application
+bashio::log.info "Generating configuration..."
+cat > /app/config.yaml << EOF
+# Google OR-Tools Timetable Solver Configuration
+# Auto-generated from Home Assistant addon options
+
+# WordPress API Configuration
+api:
+  base_url: "$API_BASE_URL"
+  use_https: $API_USE_HTTPS
+  username: "$API_USERNAME"
+  password: "$API_PASSWORD"
+
+# Reward Weights (1-10 scale)
+rewards:
+  preferred_slot: $REWARDS_PREFERRED_SLOT
+  compactness: $REWARDS_COMPACTNESS
+  early_start: $REWARDS_EARLY_START
+  availability_match: $REWARDS_AVAILABILITY_MATCH
+  weekly_consistency: $REWARDS_WEEKLY_CONSISTENCY
+
+# Solver Parameters
+solver:
+  min_time_seconds: $SOLVER_MIN_TIME
+  max_time_seconds: $SOLVER_MAX_TIME
+  target_score: $SOLVER_TARGET_SCORE
+  num_solutions: $SOLVER_NUM_SOLUTIONS
+  time_per_attempt: $SOLVER_TIME_PER_ATTEMPT
+  random_seed: $SOLVER_RANDOM_SEED
+  num_workers: $SOLVER_NUM_WORKERS
+
+# Optimization Settings
+optimization:
+  gap_penalty_multiplier: $OPT_GAP_PENALTY
+  early_start_bonus_multiplier: $OPT_EARLY_START
+  preferred_slot_bonus_multiplier: $OPT_PREFERRED_SLOT
+EOF
+
+bashio::log.info "Configuration generated at /app/config.yaml"
+
+# Run the Timetable Solver
+bashio::log.info "Starting solver..."
+exec python /app/main.py

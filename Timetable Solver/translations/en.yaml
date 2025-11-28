@@ -1,0 +1,65 @@
+configuration:
+  api:
+    base_url:
+      name: WordPress Base URL
+      description: WordPress domain without http:// or https:// (e.g., www.example.com)
+    use_https:
+      name: Use HTTPS
+      description: Enable HTTPS for API connections
+    username:
+      name: API Username
+      description: WordPress username for REST API authentication
+    password:
+      name: API Password
+      description: WordPress password for REST API authentication
+
+  rewards:
+    preferred_slot:
+      name: Preferred Slot Weight
+      description: Bonus weight for preferred time slots (1-10)
+    compactness:
+      name: Compactness Weight
+      description: Penalty reduction for minimizing gaps (1-10)
+    early_start:
+      name: Early Start Weight
+      description: Bonus for starting day early (1-10)
+    availability_match:
+      name: Availability Match Weight
+      description: Bonus for availability overlap (1-10)
+    weekly_consistency:
+      name: Weekly Consistency Weight
+      description: Bonus for consistent scheduling (1-10)
+
+  solver:
+    min_time_seconds:
+      name: Minimum Solving Time
+      description: Minimum seconds to spend solving (1-3600)
+    max_time_seconds:
+      name: Maximum Solving Time
+      description: Maximum seconds to spend solving (1-3600)
+    target_score:
+      name: Target Quality Score
+      description: Stop solving when this score is reached (0.0-1.0)
+    num_solutions:
+      name: Number of Solutions
+      description: Target number of different solutions to generate (1-100)
+    time_per_attempt:
+      name: Time Per Attempt
+      description: Seconds allocated per solution attempt (1-600)
+    random_seed:
+      name: Random Seed
+      description: Seed for reproducibility (0-9999999)
+    num_workers:
+      name: Number of Workers
+      description: CPU workers, 0 = auto-detect (0-32)
+
+  optimization:
+    gap_penalty_multiplier:
+      name: Gap Penalty Multiplier
+      description: Penalty multiplier for schedule gaps (0.0-10.0)
+    early_start_bonus_multiplier:
+      name: Early Start Bonus Multiplier
+      description: Multiplier for early start bonus (0.0-10.0)
+    preferred_slot_bonus_multiplier:
+      name: Preferred Slot Bonus Multiplier
+      description: Multiplier for preferred slot bonus (0.0-10.0)
