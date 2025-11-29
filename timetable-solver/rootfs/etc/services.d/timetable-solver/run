@@ -75,4 +75,5 @@ bashio::log.info "Configuration generated at /app/config.yaml"
 
 # Run the Timetable Solver
 bashio::log.info "Starting solver..."
-exec python3 /app/main.py
+cd /app
+exec python3 main.py
