@@ -17,12 +17,11 @@ jobs:
 
     strategy:
       matrix:
-        arch:
-          - aarch64
-          - amd64
-          - armhf
-          - armv7
-          - i386
+        include:
+          - arch: aarch64
+            platform: linux/arm64
+          - arch: amd64
+            platform: linux/amd64
 
     steps:
       - name: Checkout code
@@ -46,10 +45,11 @@ jobs:
 
       - name: Build and push
         uses: docker/build-push-action@v4
+        timeout-minutes: 120
         with:
           context: ./timetable-solver
           file: ./timetable-solver/Dockerfile
-          platforms: linux/${{ matrix.arch }}
+          platforms: ${{ matrix.platform }}
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/${{ matrix.arch }}-addon-timetable-solver:latest
