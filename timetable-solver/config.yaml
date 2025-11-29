@@ -42,7 +42,7 @@ schema:
   rewards_availability_match: "int(1,10)"
   rewards_weekly_consistency: "int(1,10)"
   solver_min_time_seconds: "int(1,3600)"
-  solver_max_time_seconds: "int(1,3600)"
+  solver_max_time_seconds: "int(1,999999999)"
   solver_target_score: "float(0,1)"
   solver_num_solutions: "int(1,100)"
   solver_time_per_attempt: "int(1,600)"
