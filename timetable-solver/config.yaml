@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Timetable Solver
-version: "1.0.0"
+version: "1.0.1"
 slug: timetable-solver
 description: Erstellt automatisiert den Stundenplan
 url: "https://github.com/Coernel82/Timetable-Solver-HA/tree/main/timetable-solver"
