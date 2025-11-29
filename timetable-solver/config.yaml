@@ -51,4 +51,4 @@ schema:
   optimization_gap_penalty_multiplier: "float(0,10)"
   optimization_early_start_bonus_multiplier: "float(0,10)"
   optimization_preferred_slot_bonus_multiplier: "float(0,10)"
-image: ghcr.io/{username}/{arch}-addon-timetable-solver
+image: ghcr.io/coernel82/{arch}-addon-timetable-solver
