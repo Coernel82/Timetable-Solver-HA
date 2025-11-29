@@ -15,8 +15,10 @@ cd "$(dirname "$0")/timetable-solver"
 # Set variables
 REGISTRY="ghcr.io"
 USERNAME="coernel82"
-VERSION="1.0.0"
 GITHUB_TOKEN="${1}"
+
+# Read VERSION from config.yaml
+VERSION=$(grep "^version:" config.yaml | sed 's/.*: "\(.*\)"/\1/')
 
 # Check if token was provided
 if [ -z "$GITHUB_TOKEN" ]; then

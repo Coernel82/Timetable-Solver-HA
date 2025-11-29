@@ -10,8 +10,14 @@ cd /d "e:\Documents\Github php Wordpress\Timetable Solver HA\timetable-solver"
 REM Set variables
 set REGISTRY=ghcr.io
 set USERNAME=coernel82
-set VERSION=1.0.0
 set GITHUB_TOKEN=%1
+
+REM Read VERSION from config.yaml
+for /f "tokens=2" %%i in ('findstr /R "^version:" config.yaml') do (
+    set VERSION=%%i
+)
+REM Remove quotes from version
+set VERSION=%VERSION:"=%
 
 REM Check if token was provided
 if "%GITHUB_TOKEN%"=="" (
