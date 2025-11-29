@@ -33,56 +33,31 @@ if errorlevel 1 (
 )
 
 echo.
-echo ===== STEP 2: Build amd64 image =====
-echo Building %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:%VERSION%
-docker build -t %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:%VERSION% ^
-  --build-arg BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.15 ^
+echo ===== STEP 2: Build aarch64 image (for Raspberry Pi 5) =====
+echo Building %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION%
+docker buildx build --push ^
+  -t %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION% ^
+  -t %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:latest ^
+  --build-arg BUILD_FROM=ghcr.io/home-assistant/aarch64-base:3.15 ^
   --build-arg TEMPIO_VERSION=2021.09.0 ^
-  --build-arg BUILD_ARCH=amd64 .
+  --build-arg BUILD_ARCH=aarch64 ^
+  --platform linux/arm64 .
 if errorlevel 1 (
-    echo ERROR: Failed to build amd64 image
-    pause
-    exit /b 1
-)
-
-echo.
-echo ===== STEP 3: Tag amd64 image as latest =====
-docker tag %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:%VERSION% %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:latest
-
-echo.
-echo ===== STEP 4: Push amd64 images =====
-echo Pushing amd64:%VERSION%
-docker push %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:%VERSION%
-if errorlevel 1 (
-    echo ERROR: Failed to push amd64:%VERSION%
-    pause
-    exit /b 1
-)
-
-echo Pushing amd64:latest
-docker push %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:latest
-if errorlevel 1 (
-    echo ERROR: Failed to push amd64:latest
+    echo ERROR: Failed to build aarch64 image
+    echo Note: This requires Docker buildx. Make sure Docker Desktop is running.
     pause
     exit /b 1
 )
 
 echo.
 echo ===== SUCCESS! =====
-echo amd64 image built and pushed to GHCR!
+echo aarch64 image built and pushed to GHCR!
 echo.
-echo Images available at:
-echo   - %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:%VERSION%
-echo   - %REGISTRY%/%USERNAME%/amd64-addon-timetable-solver:latest
+echo Image available at:
+echo   - %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION%
+echo   - %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:latest
 echo.
-echo NOTE: aarch64 image skipped (requires building on ARM hardware)
-echo To build for aarch64, run this on actual ARM64 hardware (Raspberry Pi 4+):
-echo   cd timetable-solver
-echo   docker build -t %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION% ^
-echo     --build-arg BUILD_FROM=ghcr.io/home-assistant/aarch64-base:3.15 ^
-echo     --build-arg TEMPIO_VERSION=2021.09.0 ^
-echo     --build-arg BUILD_ARCH=aarch64 .
-echo.
-echo You can now reinstall the addon in Home Assistant!
+echo The image is now ready for your Raspberry Pi 5!
+echo You can now reinstall the addon in Home Assistant.
 echo.
 pause
