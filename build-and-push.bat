@@ -38,7 +38,7 @@ echo Building %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION%
 docker buildx build --push ^
   -t %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:%VERSION% ^
   -t %REGISTRY%/%USERNAME%/aarch64-addon-timetable-solver:latest ^
-  --build-arg BUILD_FROM=ghcr.io/home-assistant/aarch64-base:3.15 ^
+  --build-arg BUILD_FROM=ghcr.io/home-assistant/aarch64-base-debian:latest ^
   --build-arg TEMPIO_VERSION=2021.09.0 ^
   --build-arg BUILD_ARCH=aarch64 ^
   --platform linux/arm64 .

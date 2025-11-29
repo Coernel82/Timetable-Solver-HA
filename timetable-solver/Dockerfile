@@ -10,29 +10,17 @@ RUN \
 
 # Install Python 3, pip, and build dependencies for ortools compilation
 RUN \
-    apk add --no-cache \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
     python3 \
-    py3-pip \
-    gcc \
-    g++ \
-    make \
-    musl-dev \
+    python3-pip \
     python3-dev \
-    linux-headers
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
 COPY requirements.txt /tmp/
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
-
-# Remove build dependencies to reduce image size
-RUN \
-    apk del --no-cache \
-    gcc \
-    g++ \
-    make \
-    musl-dev \
-    python3-dev \
-    linux-headers
 
 # Copy root filesystem
 COPY rootfs /
