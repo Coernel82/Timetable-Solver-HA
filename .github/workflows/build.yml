@@ -49,7 +49,7 @@ jobs:
           echo "lower=$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
 
       - name: Build and push
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v6
         timeout-minutes: 120
         with:
           context: ./timetable-solver
