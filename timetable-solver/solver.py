@@ -520,23 +520,7 @@ class TimetableSolver:
         if self.reward_minimize_days > 0:
             minimize_days_vars = []
 
-            # Count unique days used across entire schedule
-            days_used = set()
-
-            for student in students:
-                for (week, day, start_idx), var in lesson_vars[student.user_id].items():
-                    # When this lesson is scheduled, mark the day as used
-                    # Track which day is used per week
-                    day_key = (week, day)
-                    # We'll create a penalty for each unique day used
-                    # Create an auxiliary variable for each possible (week, day) pair
-                    day_usage_var = model.NewBoolVar(f'day_used_w{week}_{day}')
-                    # This variable is true if any lesson is on this day/week
-                    for (w, d, s), lesson_var in lesson_vars[student.user_id].items():
-                        if w == week and d == day:
-                            minimize_days_vars.append((day_usage_var, lesson_var))
-
-            # Simpler approach: count days with at least one lesson
+            # Count days with at least one lesson
             unique_days = {}  # (week, day) -> list of lesson vars on that day
 
             for student in students:
