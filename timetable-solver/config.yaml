@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Timetable Solver
-version: "1.0.1"
+version: "1.1.0"
 slug: timetable-solver
 description: Erstellt automatisiert den Stundenplan
 url: "https://github.com/Coernel82/Timetable-Solver-HA/tree/main/timetable-solver"
@@ -21,6 +21,9 @@ options:
   rewards_early_start: 5
   rewards_availability_match: 8
   rewards_weekly_consistency: 9
+  rewards_distribution_strategy: 5
+  rewards_min_lessons_per_day: 5
+  rewards_min_lessons_threshold: 3
   solver_min_time_seconds: 60
   solver_max_time_seconds: 600
   solver_target_score: 0.88
@@ -41,6 +44,9 @@ schema:
   rewards_early_start: "int(1,10)"
   rewards_availability_match: "int(1,10)"
   rewards_weekly_consistency: "int(1,10)"
+  rewards_distribution_strategy: "int(0,10)"
+  rewards_min_lessons_per_day: "int(1,10)"
+  rewards_min_lessons_threshold: "int(1,10)"
   solver_min_time_seconds: "int(1,3600)"
   solver_max_time_seconds: "int(1,999999999)"
   solver_target_score: "float(0,1)"

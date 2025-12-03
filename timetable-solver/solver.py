@@ -40,6 +40,13 @@ class TimetableSolver:
         self.reward_early_start = config['rewards']['early_start']
         self.reward_availability_match = config['rewards'].get('availability_match', 5)
         self.reward_weekly_consistency = config['rewards'].get('weekly_consistency', 9)
+
+        # Extract new reward weights
+        distribution_strategy = config['rewards'].get('distribution_strategy', 5)  # 0-10 slider
+        self.reward_minimize_days = 10 - distribution_strategy  # Inverse relationship
+        self.reward_evenly_spread = distribution_strategy      # Direct relationship
+        self.reward_min_lessons_per_day = config['rewards'].get('min_lessons_per_day', 5)
+        self.reward_min_lessons_threshold = config['rewards'].get('min_lessons_threshold', 3)
         
         # Build time slot mapping
         self.time_slots = self._build_time_slots()
@@ -61,7 +68,9 @@ class TimetableSolver:
         logging.info(f"            - {len(data.students)} students to schedule")
         logging.info(f"  - Reward weights: preferred={self.reward_preferred_slot}, "
               f"compactness={self.reward_compactness}, early_start={self.reward_early_start}, "
-              f"availability={self.reward_availability_match}, weekly_consistency={self.reward_weekly_consistency}")
+              f"availability={self.reward_availability_match}, weekly_consistency={self.reward_weekly_consistency}, "
+              f"minimize_days={self.reward_minimize_days}, evenly_spread={self.reward_evenly_spread}, "
+              f"min_lessons_per_day={self.reward_min_lessons_per_day}")
 
     def _build_time_slots(self) -> List[str]:
         """Build list of all possible time slots in a day."""
@@ -505,7 +514,130 @@ class TimetableSolver:
         
         if weekly_consistency_vars:
             objective_terms.append(sum(weekly_consistency_vars))
-        
+
+        # 6. Minimize days used reward
+        # Penalizes using many days; rewards compact schedules
+        if self.reward_minimize_days > 0:
+            minimize_days_vars = []
+
+            # Count unique days used across entire schedule
+            days_used = set()
+
+            for student in students:
+                for (week, day, start_idx), var in lesson_vars[student.user_id].items():
+                    # When this lesson is scheduled, mark the day as used
+                    # Track which day is used per week
+                    day_key = (week, day)
+                    # We'll create a penalty for each unique day used
+                    # Create an auxiliary variable for each possible (week, day) pair
+                    day_usage_var = model.NewBoolVar(f'day_used_w{week}_{day}')
+                    # This variable is true if any lesson is on this day/week
+                    for (w, d, s), lesson_var in lesson_vars[student.user_id].items():
+                        if w == week and d == day:
+                            minimize_days_vars.append((day_usage_var, lesson_var))
+
+            # Simpler approach: count days with at least one lesson
+            unique_days = {}  # (week, day) -> list of lesson vars on that day
+
+            for student in students:
+                for (week, day, start_idx), var in lesson_vars[student.user_id].items():
+                    day_key = (week, day)
+                    if day_key not in unique_days:
+                        unique_days[day_key] = []
+                    unique_days[day_key].append(var)
+
+            # For each day that has lessons, apply a penalty term
+            # Lower weight = stronger preference to use fewer days
+            for day_key, lesson_vars_on_day in unique_days.items():
+                # Create OR variable: true if any lesson on this day is scheduled
+                day_active_var = model.NewBoolVar(f'day_active_w{day_key[0]}_{day_key[1]}')
+                model.AddBoolOr(lesson_vars_on_day).OnlyEnforceIf(day_active_var)
+                model.AddBoolAnd([v.Not() for v in lesson_vars_on_day]).OnlyEnforceIf(day_active_var.Not())
+
+                # Apply penalty: each day used incurs a cost
+                # The cost is inversely related to reward_minimize_days
+                day_penalty = self.reward_minimize_days * 10
+                minimize_days_vars.append(day_active_var * day_penalty)
+
+            if minimize_days_vars:
+                objective_terms.append(sum(minimize_days_vars))
+
+        # 7. Evenly spread lessons over available days
+        # Rewards when lessons are distributed evenly across days
+        if self.reward_evenly_spread > 0:
+            evenly_spread_vars = []
+
+            # Count total lessons and available days
+            total_lessons = sum(s.lessons_per_n_weeks * self.data.metadata.n_weeks for s in students)
+            available_days = len(self.settings.days_of_week) * self.data.metadata.n_weeks
+
+            if available_days > 0 and total_lessons > 0:
+                # Target: lessons distributed evenly would have ~total_lessons/available_days per day
+                target_per_day = total_lessons / available_days
+
+                # For each possible day, count lessons and reward if close to target
+                lessons_per_day = {}  # (week, day) -> list of lesson vars
+
+                for student in students:
+                    for (week, day, start_idx), var in lesson_vars[student.user_id].items():
+                        day_key = (week, day)
+                        if day_key not in lessons_per_day:
+                            lessons_per_day[day_key] = []
+                        lessons_per_day[day_key].append(var)
+
+                # Calculate reward based on variance from target distribution
+                # Days with lesson counts close to target get higher reward
+                for day_key, day_lesson_vars in lessons_per_day.items():
+                    # Count how many lessons on this day (each lesson var that's true)
+                    # Apply continuous reward: higher reward when count is close to target
+                    # Use a quadratic penalty: (count - target)^2
+                    # Since we can't use quadratic easily in CP-SAT, use linear approximation
+
+                    # Reward for reaching around the target
+                    target_bonus = max(1, int(target_per_day)) * self.reward_evenly_spread * 10
+
+                    for lesson_var in day_lesson_vars:
+                        evenly_spread_vars.append(lesson_var * target_bonus)
+
+            if evenly_spread_vars:
+                objective_terms.append(sum(evenly_spread_vars))
+
+        # 8. Minimum lessons per day reward
+        # Rewards days that have at least n lessons scheduled
+        if self.reward_min_lessons_per_day > 0:
+            min_lessons_vars = []
+
+            # For each possible (week, day), count lessons and apply reward if >= threshold
+            lessons_per_day = {}  # (week, day) -> list of lesson vars
+
+            for student in students:
+                for (week, day, start_idx), var in lesson_vars[student.user_id].items():
+                    day_key = (week, day)
+                    if day_key not in lessons_per_day:
+                        lessons_per_day[day_key] = []
+                    lessons_per_day[day_key].append(var)
+
+            # For each day, create a variable that's true if day has >= threshold lessons
+            for day_key, day_lesson_vars in lessons_per_day.items():
+                if len(day_lesson_vars) >= self.reward_min_lessons_threshold:
+                    # Create auxiliary variable: true if at least threshold lessons on this day
+                    threshold_met_var = model.NewBoolVar(f'threshold_met_w{day_key[0]}_{day_key[1]}')
+
+                    # Count how many lessons are scheduled on this day
+                    lesson_count_sum = sum(day_lesson_vars)
+
+                    # threshold_met_var is true when lesson_count_sum >= threshold
+                    # Use constraint: if threshold_met_var is true, sum >= threshold
+                    model.Add(lesson_count_sum >= self.reward_min_lessons_threshold).OnlyEnforceIf(threshold_met_var)
+                    model.Add(lesson_count_sum < self.reward_min_lessons_threshold).OnlyEnforceIf(threshold_met_var.Not())
+
+                    # Apply reward: once per day when threshold is met
+                    reward_amount = self.reward_min_lessons_per_day * 10
+                    min_lessons_vars.append(threshold_met_var * reward_amount)
+
+            if min_lessons_vars:
+                objective_terms.append(sum(min_lessons_vars))
+
         # Combine all objective terms
         if objective_terms:
             model.Maximize(sum(objective_terms))
@@ -589,7 +721,7 @@ class TimetableSolver:
     def _estimate_max_score(self, students: List[Student]) -> float:
         """Estimate maximum possible objective score for normalization."""
         # Rough estimate based on perfect scenario
-        total_lessons = sum(s.lessons_per_n_weeks for s in students)
+        total_lessons = sum(s.lessons_per_n_weeks * self.data.metadata.n_weeks for s in students)
         avg_priority = sum(s.priority_score for s in students) / len(students) if students else 5
         avg_duration_slots = 4  # Approximate
 
@@ -599,4 +731,19 @@ class TimetableSolver:
         max_compact = total_lessons * self.reward_compactness * 10 * 2
         max_consistency = (total_lessons // 2) * self.reward_weekly_consistency * 100 * avg_priority  # Pairs of lessons
 
-        return max_preferred + max_availability + max_early + max_compact + max_consistency
+        # New reward estimations
+        # Minimize days: estimate max days used = num_weeks * num_days_of_week
+        max_days_available = self.data.metadata.n_weeks * len(self.settings.days_of_week)
+        max_minimize_days = max_days_available * self.reward_minimize_days * 10
+
+        # Evenly spread: estimate lessons per day if perfectly distributed
+        available_days = len(self.settings.days_of_week) * self.data.metadata.n_weeks
+        target_per_day = total_lessons / available_days if available_days > 0 else 1
+        max_evenly_spread = total_lessons * self.reward_evenly_spread * 10 * max(1, int(target_per_day))
+
+        # Min lessons per day: estimate how many days could meet threshold
+        days_meeting_threshold = min(max_days_available, total_lessons // max(1, self.reward_min_lessons_threshold))
+        max_min_lessons_per_day = days_meeting_threshold * self.reward_min_lessons_per_day * 10
+
+        return (max_preferred + max_availability + max_early + max_compact + max_consistency +
+                max_minimize_days + max_evenly_spread + max_min_lessons_per_day)
