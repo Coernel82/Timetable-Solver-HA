@@ -20,6 +20,9 @@ REWARDS_COMPACTNESS=$(bashio::config 'rewards_compactness')
 REWARDS_EARLY_START=$(bashio::config 'rewards_early_start')
 REWARDS_AVAILABILITY_MATCH=$(bashio::config 'rewards_availability_match')
 REWARDS_WEEKLY_CONSISTENCY=$(bashio::config 'rewards_weekly_consistency')
+REWARDS_DISTRIBUTION_STRATEGY=$(bashio::config 'rewards_distribution_strategy')
+REWARDS_MIN_LESSONS_PER_DAY=$(bashio::config 'rewards_min_lessons_per_day')
+REWARDS_MIN_LESSONS_THRESHOLD=$(bashio::config 'rewards_min_lessons_threshold')
 
 SOLVER_MIN_TIME=$(bashio::config 'solver_min_time_seconds')
 SOLVER_MAX_TIME=$(bashio::config 'solver_max_time_seconds')
@@ -53,6 +56,9 @@ rewards:
   early_start: $REWARDS_EARLY_START
   availability_match: $REWARDS_AVAILABILITY_MATCH
   weekly_consistency: $REWARDS_WEEKLY_CONSISTENCY
+  distribution_strategy: $REWARDS_DISTRIBUTION_STRATEGY
+  min_lessons_per_day: $REWARDS_MIN_LESSONS_PER_DAY
+  min_lessons_threshold: $REWARDS_MIN_LESSONS_THRESHOLD
 
 # Solver Parameters
 solver:
@@ -76,4 +82,19 @@ bashio::log.info "Configuration generated at /app/config.yaml"
 # Run the Timetable Solver
 bashio::log.info "Starting solver..."
 cd /app
-exec python3 main.py
+
+# Run the solver and capture exit code
+python3 main.py
+SOLVER_EXIT_CODE=$?
+
+# Log the result
+if [ $SOLVER_EXIT_CODE -eq 0 ]; then
+    bashio::log.info "Solver completed successfully"
+else
+    bashio::log.error "Solver failed with exit code $SOLVER_EXIT_CODE"
+fi
+
+# Sleep to prevent rapid restart loop and reduce CPU usage
+# The addon will be triggered by Home Assistant or external systems
+bashio::log.info "Solver finished. Sleeping to prevent restart loop..."
+sleep infinity
