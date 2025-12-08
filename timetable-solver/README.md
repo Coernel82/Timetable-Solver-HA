@@ -5,19 +5,47 @@ A constraint satisfaction solver for creating optimal weekly lesson schedules us
 ## Features
 
 - **Constraint Satisfaction**: Guarantees all hard constraints (availability, lesson duration, frequency)
-- **Configurable Rewards**: Optimize for student preferences, schedule compactness, and early start times
+- **Configurable Rewards**: 8 different reward weights to optimize schedules for your needs
+- **Distribution Control**: Slider to balance between compact schedules and evenly spread lessons
 - **Multiple Solutions**: Generate 20 diverse solutions ranked by quality score
 - **WordPress Integration**: Fetch/upload data via REST API with Basic Auth
-- **Flexible Configuration**: YAML-based configuration for easy customization
+- **Home Assistant Add-on**: Deploy as a supervised add-on with web UI configuration
+- **Resource Efficient**: CPU usage drops to ~0% after solving completes (v1.1.2+)
 
 ## Installation
 
-### Prerequisites
+### Option 1: Home Assistant Add-on (Recommended)
+
+1. **Add repository to Home Assistant**:
+   - Navigate to Supervisor → Add-on Store
+   - Click the three dots (⋮) in the top right
+   - Select "Repositories"
+   - Add: `https://github.com/Coernel82/Timetable-Solver-HA`
+
+2. **Install the add-on**:
+   - Find "Timetable Solver" in the add-on store
+   - Click "Install"
+   - Wait for installation to complete
+
+3. **Configure**:
+   - Go to the Configuration tab
+   - Enter your WordPress API credentials
+   - Adjust reward weights to your preferences
+   - Click "Save"
+
+4. **Start**:
+   - Click "Start" to run the solver
+   - View results in the Log tab
+   - Solutions are automatically uploaded to WordPress
+
+### Option 2: Standalone Python (Development)
+
+#### Prerequisites
 
 - Python 3.8 or higher
 - pip package manager
 
-### Setup
+#### Setup
 
 1. **Clone or download this repository**
 
@@ -35,13 +63,23 @@ A constraint satisfaction solver for creating optimal weekly lesson schedules us
      password: "your_wordpress_password"
    
    rewards:
-     preferred_slot: 10    # 1-10 scale
-     compactness: 7
-     early_start: 5
-   
+     preferred_slot: 7           # 1-10: Prefer student's chosen times
+     compactness: 10             # 1-10: Minimize gaps in schedule
+     early_start: 5              # 1-10: Start lessons early in day
+     availability_match: 8       # 1-10: Match availability overlap
+     weekly_consistency: 9       # 1-10: Same time each week
+     distribution_strategy: 5    # 0-10: Minimize days (0) vs spread (10)
+     min_lessons_per_day: 5      # 1-10: Reward for meeting threshold
+     min_lessons_threshold: 3    # 1-10: Min lessons needed per day
+
    solver:
-     max_time_seconds: 1200  # 20 minutes
-     num_solutions: 20
+     min_time_seconds: 60        # Minimum runtime
+     max_time_seconds: 600       # Maximum runtime (10 minutes)
+     target_score: 0.88          # Quality target (0.0-1.0)
+     num_solutions: 20           # Number of solutions
+     time_per_attempt: 60        # Seconds per solution
+     random_seed: 42             # Reproducibility seed
+     num_workers: 0              # CPU workers (0 = auto)
    ```
 
 ## Configuration
@@ -55,6 +93,7 @@ A constraint satisfaction solver for creating optimal weekly lesson schedules us
 
 ### Reward Weights (1-10 scale)
 
+#### Basic Rewards
 - **preferred_slot**: Bonus when students get their "preferred" time slots
 - **compactness**: Reward for minimizing gaps in the daily schedule (quadratic penalty)
 - **early_start**: Bonus for starting lessons early in the day (per-day first lesson)
@@ -62,14 +101,38 @@ A constraint satisfaction solver for creating optimal weekly lesson schedules us
   - Students with availability >= admin's total time get maximum score (10)
   - Scaled linearly: 50% overlap = score 5, 100% overlap = score 10
   - Encourages scheduling students who have more flexible availability
+- **weekly_consistency**: Rewards scheduling lessons at the same day/time each week for predictable patterns
+
+#### New Distribution Rewards (v1.1.0+)
+- **distribution_strategy** (0-10 slider): Controls lesson distribution strategy
+  - **0** = Minimize days used (compact into fewer days)
+  - **5** = Balanced approach (default)
+  - **10** = Evenly spread lessons across all available days
+  - This single slider controls two opposing rewards that crossfade based on the value
+
+- **min_lessons_per_day** (1-10): Reward weight for days meeting minimum lesson threshold
+  - Encourages having at least N lessons when a day is used
+  - Applied once per day (not incrementally)
+
+- **min_lessons_threshold** (1-10): The "N" value - minimum lessons needed per day to trigger the reward
+  - Default: 3 lessons
+  - Only days with >= threshold lessons receive the reward
 
 Higher weights = more importance in the optimization objective.
 
 ### Solver Parameters
 
-- **max_time_seconds**: Total time budget for all solutions (default: 1200 = 20 minutes)
+- **min_time_seconds**: Minimum time solver runs before stopping (default: 60 seconds)
+  - Even if target score is reached, solver continues until this time
+- **max_time_seconds**: Maximum time budget for all solutions (default: 600 = 10 minutes)
+  - Hard limit - solver stops after this regardless of score
+- **target_score**: Target quality score to aim for (0.0-1.0, default: 0.88)
+  - Solver stops when this score is reached (after min_time_seconds)
 - **num_solutions**: Number of different solutions to generate (default: 20)
-- **random_seed**: Base seed for reproducibility (varied per solution for diversity)
+- **time_per_attempt**: Time limit per individual solution attempt (default: 60 seconds)
+- **random_seed**: Base seed for reproducibility (varied per solution for diversity, default: 42)
+- **num_workers**: Number of CPU workers to use (default: 0 = auto-detect all cores)
+  - Set to specific number to limit CPU usage
 
 ## Usage
 
@@ -207,6 +270,10 @@ This ensures you always get the best possible solution, even when constraints ar
 1. **Preferred Slots**: Bonus for scheduling in student's "preferred" times
 2. **Compactness**: Quadratic penalty for gaps in daily schedule (minimizes fragmentation)
 3. **Early Start**: Bonus for starting the first lesson of each day early
+4. **Availability Match**: Bonus for students with high admin availability overlap
+5. **Weekly Consistency**: Bonus for same day/time across multiple weeks
+6. **Distribution Strategy**: Crossfading between minimize days (compact) and spread evenly
+7. **Min Lessons Per Day**: Bonus when days meet minimum lesson threshold
 
 ### Optimization Formula
 
