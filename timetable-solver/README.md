@@ -405,17 +405,6 @@ The solver automatically handles these conversions.
 
 ## Advanced Configuration
 
-### Adjusting Optimization Multipliers
-
-In `config.yaml`, you can fine-tune the optimization:
-
-```yaml
-optimization:
-  gap_penalty_multiplier: 1.0        # Increase to penalize gaps more heavily
-  early_start_bonus_multiplier: 1.0  # Increase to prioritize early starts
-  preferred_slot_bonus_multiplier: 1.0  # Increase to prioritize preferences
-```
-
 ### Changing Time Limits
 
 To balance solution quality vs. quantity:

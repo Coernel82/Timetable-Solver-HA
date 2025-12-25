@@ -32,10 +32,6 @@ SOLVER_TIME_PER_ATTEMPT=$(bashio::config 'solver_time_per_attempt')
 SOLVER_RANDOM_SEED=$(bashio::config 'solver_random_seed')
 SOLVER_NUM_WORKERS=$(bashio::config 'solver_num_workers')
 
-OPT_GAP_PENALTY=$(bashio::config 'optimization_gap_penalty_multiplier')
-OPT_EARLY_START=$(bashio::config 'optimization_early_start_bonus_multiplier')
-OPT_PREFERRED_SLOT=$(bashio::config 'optimization_preferred_slot_bonus_multiplier')
-
 # Generate config.yaml for the Python application
 bashio::log.info "Generating configuration..."
 cat > /app/config.yaml << EOF
@@ -69,12 +65,6 @@ solver:
   time_per_attempt: $SOLVER_TIME_PER_ATTEMPT
   random_seed: $SOLVER_RANDOM_SEED
   num_workers: $SOLVER_NUM_WORKERS
-
-# Optimization Settings
-optimization:
-  gap_penalty_multiplier: $OPT_GAP_PENALTY
-  early_start_bonus_multiplier: $OPT_EARLY_START
-  preferred_slot_bonus_multiplier: $OPT_PREFERRED_SLOT
 EOF
 
 bashio::log.info "Configuration generated at /app/config.yaml"
