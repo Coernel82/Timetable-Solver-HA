@@ -432,46 +432,57 @@ class TimetableSolver:
         if early_start_vars:
             objective_terms.append(sum(early_start_vars))
         
-        # 4. Compactness bonus (minimize gaps with quadratic penalty)
-        # For each day, penalize gaps between lessons
+        # 4. Compactness bonus (minimize gaps by penalizing empty slots between lessons)
+        # Penalize gaps between first and last lesson of each day
         compactness_vars = []
-        
-        for week in range(1, self.data.metadata.n_weeks + 1):
-            for day in self.settings.days_of_week:
-                # Find all occupied slots on this day
-                day_schedule = []  # List of (slot_idx, lesson_var)
-                
-                for slot_idx in range(len(self.time_slots)):
-                    slot_key = (week, day, slot_idx)
-                    if slot_key in slot_occupation:
-                        # This slot might be occupied
-                        for student in students:
-                            duration_slots = student.lesson_duration_minutes // self.settings.interval_minutes
-                            
-                            # Check if any lesson starts such that it covers this slot
-                            for start_idx in range(max(0, slot_idx - duration_slots + 1), slot_idx + 1):
-                                key = (week, day, start_idx)
-                                if key in lesson_vars[student.user_id]:
-                                    day_schedule.append((slot_idx, lesson_vars[student.user_id][key]))
-                
-                # Compactness: reward having lessons close together
-                # Simplified: reward when consecutive slots are both occupied
-                for i in range(len(self.time_slots) - 1):
-                    slot_a = (week, day, i)
-                    slot_b = (week, day, i + 1)
-                    
-                    if slot_a in slot_occupation and slot_b in slot_occupation:
-                        # Bonus if both slots occupied (compact schedule)
-                        # Create aux variable for AND condition
-                        vars_a = slot_occupation[slot_a]
-                        vars_b = slot_occupation[slot_b]
-                        
-                        # Simplified: just add bonus for any occupation
-                        # (proper gap calculation would be more complex)
-                        compactness_bonus = self.reward_compactness * 10
-                        compactness_vars.extend([v * int(compactness_bonus) for v in vars_a])
-                        compactness_vars.extend([v * int(compactness_bonus) for v in vars_b])
-        
+
+        if self.reward_compactness > 0:
+            for week in range(1, self.data.metadata.n_weeks + 1):
+                for day in self.settings.days_of_week:
+                    # For each slot, check if it's a gap (empty between occupied slots)
+                    for slot_idx in range(1, len(self.time_slots) - 1):
+                        slot_key = (week, day, slot_idx)
+                        prev_slot_key = (week, day, slot_idx - 1)
+                        next_slot_key = (week, day, slot_idx + 1)
+
+                        # Check if previous and next slots can be occupied
+                        if prev_slot_key in slot_occupation and next_slot_key in slot_occupation:
+                            # This slot is potentially a gap if prev/next are occupied but this isn't
+
+                            # Create boolean: true if at least one lesson occupies previous slot
+                            prev_occupied = model.NewBoolVar(f'prev_occ_w{week}_{day}_s{slot_idx}')
+                            if slot_occupation[prev_slot_key]:
+                                model.AddBoolOr(slot_occupation[prev_slot_key]).OnlyEnforceIf(prev_occupied)
+                                model.AddBoolAnd([v.Not() for v in slot_occupation[prev_slot_key]]).OnlyEnforceIf(prev_occupied.Not())
+                            else:
+                                model.Add(prev_occupied == 0)
+
+                            # Create boolean: true if at least one lesson occupies next slot
+                            next_occupied = model.NewBoolVar(f'next_occ_w{week}_{day}_s{slot_idx}')
+                            if slot_occupation[next_slot_key]:
+                                model.AddBoolOr(slot_occupation[next_slot_key]).OnlyEnforceIf(next_occupied)
+                                model.AddBoolAnd([v.Not() for v in slot_occupation[next_slot_key]]).OnlyEnforceIf(next_occupied.Not())
+                            else:
+                                model.Add(next_occupied == 0)
+
+                            # Create boolean: true if current slot is empty
+                            curr_empty = model.NewBoolVar(f'curr_empty_w{week}_{day}_s{slot_idx}')
+                            if slot_key in slot_occupation and slot_occupation[slot_key]:
+                                # Slot is empty if no lessons occupy it
+                                model.AddBoolAnd([v.Not() for v in slot_occupation[slot_key]]).OnlyEnforceIf(curr_empty)
+                                model.AddBoolOr(slot_occupation[slot_key]).OnlyEnforceIf(curr_empty.Not())
+                            else:
+                                model.Add(curr_empty == 1)  # No lessons can occupy = always empty
+
+                            # Gap exists if: prev occupied AND next occupied AND current empty
+                            is_gap = model.NewBoolVar(f'gap_w{week}_{day}_s{slot_idx}')
+                            model.AddBoolAnd([prev_occupied, next_occupied, curr_empty]).OnlyEnforceIf(is_gap)
+                            model.AddBoolOr([prev_occupied.Not(), next_occupied.Not(), curr_empty.Not()]).OnlyEnforceIf(is_gap.Not())
+
+                            # Apply penalty for each gap
+                            gap_penalty = self.reward_compactness * 20  # Penalty per gap slot
+                            compactness_vars.append(is_gap * (-gap_penalty))
+
         if compactness_vars:
             objective_terms.append(sum(compactness_vars))
         
@@ -712,7 +723,9 @@ class TimetableSolver:
         max_preferred = total_lessons * avg_duration_slots * self.reward_preferred_slot * avg_priority
         max_availability = total_lessons * 10 * self.reward_availability_match * avg_priority  # Max score 10
         max_early = total_lessons * self.reward_early_start * 100
-        max_compact = total_lessons * self.reward_compactness * 10 * 2
+        # Compactness is now penalty-based: assume worst case is 0 penalty (no gaps)
+        # Best case is no gaps = 0 penalty, worst case can't be easily estimated as positive
+        max_compact = 0  # Compactness now uses negative penalties for gaps, contributes 0 to max in best case
         max_consistency = (total_lessons // 2) * self.reward_weekly_consistency * 100 * avg_priority  # Pairs of lessons
 
         # New reward estimations
