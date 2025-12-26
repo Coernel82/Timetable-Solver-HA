@@ -433,23 +433,13 @@ class TimetableSolver:
             objective_terms.append(sum(early_start_vars))
         
         # 4. Compactness bonus (minimize gaps by penalizing empty slots between lessons)
-        # Penalize the span between first and last lesson of each day
+        # For each slot, check if it's empty with lessons both before and after
         compactness_vars = []
 
         if self.reward_compactness > 0:
             for week in range(1, self.data.metadata.n_weeks + 1):
                 for day in self.settings.days_of_week:
-                    # Collect all lesson variables for this day
-                    day_lesson_vars = []
-                    for student in students:
-                        for (w, d, start_idx), var in lesson_vars[student.user_id].items():
-                            if w == week and d == day:
-                                day_lesson_vars.append((start_idx, var))
-
-                    if not day_lesson_vars:
-                        continue
-
-                    # For each possible slot, track if any lesson occupies it
+                    # For each slot, track if any lesson occupies it
                     slot_occupied_vars = {}
                     for slot_idx in range(len(self.time_slots)):
                         slot_key = (week, day, slot_idx)
@@ -461,25 +451,46 @@ class TimetableSolver:
                             slot_occupied_vars[slot_idx] = is_occupied
 
                     if len(slot_occupied_vars) < 2:
-                        continue  # Need at least 2 slots to have a span
+                        continue  # Need at least 2 slots to have gaps
 
-                    # Calculate the span: (last_slot - first_slot + 1) - occupied_count
-                    # This gives us the number of empty slots in the span
-                    min_slot = min(slot_occupied_vars.keys())
-                    max_slot = max(slot_occupied_vars.keys())
-                    span_length = max_slot - min_slot + 1
+                    # For each slot, determine if it's a gap
+                    # A slot is a gap if: it's empty AND has occupied slots before AND after
+                    for slot_idx in sorted(slot_occupied_vars.keys()):
+                        slot_key = (week, day, slot_idx)
 
-                    # Count occupied slots in the span
-                    occupied_count = model.NewIntVar(0, span_length, f'occ_count_w{week}_{day}')
-                    model.Add(occupied_count == sum(slot_occupied_vars.values()))
+                        # Collect all occupied slot booleans before this slot
+                        slots_before = [slot_occupied_vars[idx] for idx in slot_occupied_vars.keys() if idx < slot_idx]
+                        # Collect all occupied slot booleans after this slot
+                        slots_after = [slot_occupied_vars[idx] for idx in slot_occupied_vars.keys() if idx > slot_idx]
 
-                    # Gap count = span_length - occupied_count
-                    gap_count = model.NewIntVar(0, span_length, f'gap_count_w{week}_{day}')
-                    model.Add(gap_count == span_length - occupied_count)
+                        if not slots_before or not slots_after:
+                            continue  # Can't be a gap if no slots before/after
 
-                    # Penalize gaps: each empty slot in span costs points
-                    gap_penalty_per_slot = self.reward_compactness * 10  # -100 per gap slot with compactness=10
-                    compactness_vars.append(gap_count * (-gap_penalty_per_slot))
+                        # Create boolean: true if at least one slot before is occupied
+                        has_lesson_before = model.NewBoolVar(f'has_before_w{week}_{day}_s{slot_idx}')
+                        model.AddBoolOr(slots_before).OnlyEnforceIf(has_lesson_before)
+                        model.AddBoolAnd([s.Not() for s in slots_before]).OnlyEnforceIf(has_lesson_before.Not())
+
+                        # Create boolean: true if at least one slot after is occupied
+                        has_lesson_after = model.NewBoolVar(f'has_after_w{week}_{day}_s{slot_idx}')
+                        model.AddBoolOr(slots_after).OnlyEnforceIf(has_lesson_after)
+                        model.AddBoolAnd([s.Not() for s in slots_after]).OnlyEnforceIf(has_lesson_after.Not())
+
+                        # Create boolean: true if current slot is empty
+                        is_empty = model.NewBoolVar(f'is_empty_w{week}_{day}_s{slot_idx}')
+                        if slot_idx in slot_occupied_vars:
+                            model.Add(is_empty == slot_occupied_vars[slot_idx].Not())
+                        else:
+                            model.Add(is_empty == 1)  # Slot can't be occupied, always empty
+
+                        # Gap exists if: has_lesson_before AND has_lesson_after AND is_empty
+                        is_gap = model.NewBoolVar(f'gap_w{week}_{day}_s{slot_idx}')
+                        model.AddBoolAnd([has_lesson_before, has_lesson_after, is_empty]).OnlyEnforceIf(is_gap)
+                        model.AddBoolOr([has_lesson_before.Not(), has_lesson_after.Not(), is_empty.Not()]).OnlyEnforceIf(is_gap.Not())
+
+                        # Penalize each gap slot
+                        gap_penalty_per_slot = self.reward_compactness * 10  # -100 per gap slot with compactness=10
+                        compactness_vars.append(is_gap * (-gap_penalty_per_slot))
 
         if compactness_vars:
             objective_terms.append(sum(compactness_vars))
